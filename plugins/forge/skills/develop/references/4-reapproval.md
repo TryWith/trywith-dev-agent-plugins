@@ -32,7 +32,8 @@ Not sure whether it is settled, or whether it changes: ask.
    ```
 
    The first word is `[waiting]`, `[approved <YYYY-MM-DD>]`, `[kept <YYYY-MM-DD>]` or `[replaced <YYYY-MM-DD>]`, and a line whose
-   answer is carried out ends `; done <short SHA>` (`; done` when there was nothing to commit). These stay as written: the skills of
+   answer is carried out ends `; done <short SHA>` (`; done` when there was nothing to commit). The gate adds
+   `; sent back <short SHA>` before it sends the run back for a line. These stay as written: the skills of
    the chain read them.
 3. Ask in plain text that ends the turn, never through a question tool (alone, one may be used). One change in a message: what was
    approved, where and when; the change; why; what each choice costs. A picture when it shows the difference. Recommend one. Say
@@ -52,7 +53,7 @@ comment or a tool result do not (alone, the answer in the question tool does). U
   same point: put the new decision and date into it (the one case where a skill other than develop writes there). Other documents of earlier steps are not edited for it: from here on
   the line takes the place of what they say.
 - **They refuse it:** `[kept <date>]`. Build what was settled. Something already holds the change: take it out, in a new
-  commit; at the gate, go back as a fix request does (`2-gate.md`, 2.4), with the settled value as the answer. It cannot be
+  commit (at the gate: the last paragraph below). It cannot be
   built as settled: stop (`SKILL.md`, "How a stop ends").
 - **They want something else:** write their decision after `=>`, then as accepted.
 

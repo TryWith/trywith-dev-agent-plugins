@@ -20,8 +20,10 @@
    `<sha>`, the open `[decide]` lines, `rulings.md` and the entries that failed.
    - Changed or left out, with no answered line in `reapproval.md`: ask now, as 4.2 there says, before the report.
    - An `[approved]` or `[kept]` line that the code does not follow: carry it out as a fix request (2.4), with the settled value as the answer; do
-     not ask again. Once for each line: when `gate.md` has a `develop: fix` line for it, or 2.4 did not send the run back for it, go on to the
-     report and make it the first numbered question (what is settled, that it could not be built, and the choices), beyond the five.
+     not ask again. First add `; sent back <first 7 characters of <sha>>` to the line. A line that says so already is not sent back again: it is
+     the first numbered question of the report, beyond the five (what is settled, what the code does, why it was not built, and the choices). The
+     answer is recorded at once as 4.3 of `4-reapproval.md` says, as a new line without that mark, also when the person takes what the code does now;
+     the old line becomes `[replaced <date>]`. Then start again at 1.
      The code follows it and `; done` is missing: add it.
    - Accepted now, and an entry failed only because it was checked against the old value: run `/forge:verify <pr>`, then start again at 1.
 
@@ -270,6 +272,7 @@ The run goes back to the earliest step that holds the thing to change.
 2. **Choose the step.**
    - A `T-`, `P-` or `D-` ID: **design**.
    - A `PL-` ID: **plan**.
+   - A line of `reapproval.md` whose settled value the design and the plan already hold (only the code differs): **implement**. Skip sub-step 3 for it.
    - A `<file>:<line>` (a deferred review finding, a Medium security item, a watch item): find the plan
      task whose `- Files:` lines (`Create:`, `Modify:`, `Delete:`) name that path (search the plan with
      the Grep tool, the path as a fixed string), and treat it as that `Task <n>` below. Several tasks: take
@@ -303,7 +306,8 @@ The run goes back to the earliest step that holds the thing to change.
      again. The commit is the same: skip sub-steps 3 to 6.
    - No trace row at all (new behaviour that this Issue does not ask for): do not send the run back. Say
      that it does not belong to this run, offer a `[follow-up]` draft title for it, and ask again.
-3. **Record the answer.** One line in `<run>/answers.md` for each ID the person **changed**, with the file
+3. **Record the answer.** First copy `answers.md` and `reapproval.md`, those that exist, to `<run>/develop/answers.before.md` and
+   `reapproval.before.md`. One line in `<run>/answers.md` for each ID the person **changed**, with the file
    tools (create the file when it is missing):
 
    ```
@@ -323,8 +327,9 @@ The run goes back to the earliest step that holds the thing to change.
      HEAD` exits 0), then log `base taken <the new HEAD>`. In sub-step 5 go back to **plan** at the latest, and rename the
      file (1.8, sub-step 6) when plan is done.
    - Something is uncommitted, or the merge fails in any way: `git merge --abort` if one is in progress, remove that
-     `base-changes.md`, log `base skipped`, write a `[blocked]` line (`-- develop: base`), take the lines of those answers out of
-     `answers.md`, and mark those answers `not done, <why>: `. Go on with the other answers; none left: show the gate again
+     `base-changes.md`, log `base skipped`, write a `[blocked]` line (`-- develop: base`), put what those answers changed
+     in `answers.md` and `reapproval.md` back from the copies of sub-step 3 (an ID that had no line loses its line; for a line of `reapproval.md`
+     that was accepted at this gate, `answers.md` gets back what stands before its `=>`, when it had a line), and mark those answers `not done, <why>: `. Go on with the other answers; none left: show the gate again
      with that line first.
 5. **Go back.** Append `back <step>` to the log (3.1 of `references/3-resume.md`), write `stage`, and
    re-run from that step in the table of `references/1-run.md` (1.5). The skills read `answers.md`

@@ -425,7 +425,8 @@ for migrations and lock files (use the SHA from the file only if it is 7 to 40 c
    | What you find | What the row becomes |
    |---|---|
    | the plan's heading now says `(withdrawn: ...)` | `withdrawn`; its commit stays in the Commit cell, and on the branch; write the `[decide]` line of `SKILL.md` for it. If a ruling or `answers.md` says to back the change out, or a task that still runs fails because of the withdrawn code (write a ruling), do it later as one new commit that names that task's files, with its own check |
-   | `done`, and the asks file is the same | stays `done` |
+   | `done`, and an `[approved]` or `[kept]` line of `<run>/reapproval.md` with no `; done` touches it, and the code does not follow that line | `pending`, also when the asks file is the same; the brief names the line (2.1, "Corrections to the task text") |
+   | `done` otherwise, and the asks file is the same | stays `done` |
    | `done`, and the asks file differs | `pending`: it runs again. The earlier commit stays in history; the brief says what changed (2.1) |
    | `implementing`, `reviewing` or `fixing <k>`, and the asks file is the same | stays as it is, and Step 4 resumes at that point (below) |
    | any of those, and the asks file differs | `pending`; the half-done work in the tree is given to the implementer, never thrown away |
@@ -448,7 +449,7 @@ for migrations and lock files (use the SHA from the file only if it is 7 to 40 c
    (`SKILL.md`), and the brief of the task that now changes that behaviour (one that runs again, or a new one) names its
    test as one to delete (under "Corrections to the task text").
 4. **Say what happened.** Write one ruling (`setup`) that names the tasks that stay done, run again, or were withdrawn, and
-   why (a changed row of the plan or a line of `answers.md`, by ID), and say it in the report. A task that stays `done` but
+   why (a changed row of the plan, or a line of `answers.md` or `reapproval.md`, by ID), and say it in the report. A task that stays `done` but
    whose `Takes from:` names a task that runs again: name it in the ruling as **check at the final review** (4.1 gives the
    final review the list). A ruling needs no `[decide]` line unless a withdrawn task left its commit on the branch.
 5. **Update the header:** `Plan at`, `Branch`, `Updated`, and `Final review`, which goes back to `not started` when any task

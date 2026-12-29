@@ -357,7 +357,8 @@ the default branch (`<default>`, 1.3) moved under them, before anything is built
    there now a part or a written rule for what it settled? A reason such as "that screen does not exist yet" or "another
    Issue does it" is the first to fall. One that a person settled does not fall by itself: when the commits were
    taken in, ask first (`4-reapproval.md`); when they were not, ask nothing here: the gate asks (2.2, item 1), because it can take them in. Refused: it did not fall. Accepted: it fell, and its line in sub-step 6 also ends `; decided <YYYY-MM-DD>: <decision>`.
-5. **Not taken in:** each decision that fell is a `[decide]` line (`-- develop: base`) naming its ID. Log `base skipped` and
+5. **Not taken in:** each decision that fell is a `[decide]` line (`-- develop: base`) naming its ID, and so is each one that a
+   person settled and the new commits contradict ("to be asked at the gate"). Log `base skipped` and
    go on to implement.
 6. **Taken in:** write `<run>/base-changes.md` with the file tools. The first line always stands there, because the new
    commits can bring tests; then one line for each ID that fell:

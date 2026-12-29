@@ -112,8 +112,8 @@ One directory per Issue:
 - `<key>` is `issue-<n>` (`pr-<n>` when there is no Issue, then the branch name with `/` turned into `-`), the
   same in every forge skill.
 
-`/forge:trace` creates it, with `.forge/.gitignore` (one line, `*`). This skill only reads `active`, `trace.md`,
-`answers.md` and `reapproval.md`, writes `stage` when `active` exists (Step 0), adds to `gate.md` (below), and writes:
+`/forge:trace` creates it, with `.forge/.gitignore`. This skill reads `active`, `trace.md`,
+`answers.md` and `reapproval.md` (written as 2.5 says), writes `stage` when `active` exists (Step 0), adds to `gate.md` (below), and writes:
 
 | File | What it holds |
 |---|---|

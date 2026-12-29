@@ -55,7 +55,7 @@ now, and touch no other skill's line:
   nothing has verified the pushed commit yet).
 - **Rewrite every `[waiting]` line** from what the last check read: the blocked checks
   (`<state>/blocked.json`), the parked checks (`parked` in `<state>/ci.json`, with the reason you wrote
-  when you parked them), the reviews not yet given, the standing reviews, and the asked threads and
+  when you parked them; none for one parked because a person refused its fix), the reviews not yet given, the standing reviews, and the asked threads and
   reviews. A condition that has cleared loses its line; a new one gets a line. If the loop ended on a
   stop before it read anything, keep the `[waiting]` lines that are there.
 - **CI has not run** (every check was skipped, 2.2): one `[unverified]` line, `watch: PR
