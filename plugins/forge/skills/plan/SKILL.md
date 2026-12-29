@@ -26,7 +26,7 @@ of a shared part, a check that cannot run, a name no task creates, an untrue doc
 - **Writes stay small.** Write only the plan, `<run>/gate.md`, `<run>/doc-terms.txt`, in the chain
   `<run>/stage`, and what `references/4-finish.md` (4.2) names when `<run>/local-docs.md` exists.
   (`/forge:design`, when Step 1 calls it, writes its own files.) Never edit the design, `trace.md` or
-  `answers.md`. No push, PR, comment, or edit of an Issue, Figma or a document. Commit the plan, by name,
+  `answers.md` (but for 4.3 of `../develop/references/4-reapproval.md`). No push, PR, comment, or edit of an Issue, Figma or a document. Commit the plan, by name,
   and nothing else. A call by `/forge:develop` counts as approval for commit, push, PR creation and replies
   to review comments, never for writing back to Figma or a document, or for merging; this skill uses only
   the commit. Commands that confirm a check never touch a shared or production target, and never deploy,
@@ -54,6 +54,10 @@ of a shared part, a check that cannot run, a name no task creates, an untrue doc
   `<run>/gate.md`; alone, ask the user on the spot. The plan follows the design where they differ, and says so
   on the line. A find outside this Issue becomes a `[follow-up]` line with a draft title; someone else creates
   the Issue, after approval.
+- **Never change what a person settled without asking again**, in the chain too. Settled: what the Issue states as
+  decided, a `user decision`, a line of `<run>/answers.md`, an answered line of `<run>/reapproval.md` (an `[approved]`
+  one takes the place of what the documents say; the newest decision counts). Before you do otherwise or leave it out, stop, ask and
+  record the answer as `../develop/references/4-reapproval.md` (from this skill's directory) says, alone too.
 - **Do not call something a defect on a hunch.** Say "difference" until you have checked that the Issue, the
   trace or the design does not ask for it. How the current code behaves is a fact only when you read the exact
   lines or ran it; otherwise write that it is unverified. State a cause only after you reproduced the behaviour.
@@ -128,7 +132,7 @@ The design is in `docs/forge/specs/` and the plan goes to `docs/forge/plans/`, b
 Whether `<run>/active` exists tells you which one you are in.
 
 - **Alone** (absent): ask the user on the spot.
-- **In the chain** (present): never ask. Decide provisionally, append to `gate.md`, go on.
+- **In the chain** (present): never ask, but for a change to what a person settled. Decide provisionally, append to `gate.md`, go on.
 
 Alone, if you cannot ask (no question tool, or a non-interactive run), behave as in the chain for
 the questions and say so in the report.

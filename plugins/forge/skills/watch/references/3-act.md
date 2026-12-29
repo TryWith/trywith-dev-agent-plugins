@@ -7,7 +7,7 @@ part of 3.1 in every check. Every check ends with 3.6.
 
 ## 3.1 Whatever waits on a person
 
-**In the chain, in every check, whatever the verdict.** Never wait for a person and never ask; send no
+**In the chain, in every check, whatever the verdict.** Never wait for a person and never ask (except 4.2, a change to what a person settled); send no
 desktop notification. Make sure each of these that is true now has its `[waiting]` line in
 `<run>/gate.md` (the table in `SKILL.md`, "`gate.md`"): the blocked and the parked checks of 2.2
 (`<state>/ci.json`), the reviews not yet given, a `decision` of `UNKNOWN`, and the standing "changes requested" reviews of 2.4, and

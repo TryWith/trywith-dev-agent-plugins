@@ -233,6 +233,9 @@ intent and this conversation. Give **every** unapplied finding exactly one outco
 iterations. Default to the reviewer's judgment; override it to **Fix now** only for the two categories named above
 ("it would read a bit nicer" is a **Defer**).
 
+A finding whose fix changes what a person settled, also one that the review already applied, follows `SKILL.md` (Rules)
+before 3.5 commits it.
+
 **Append every Defer to `<run>/finalize/deferred.md`** with the file tools (Write for the first one, Edit after
 that; never `echo`, `printf` or a here document), one bullet each. Keep a list that an earlier call left, and add to
 it:

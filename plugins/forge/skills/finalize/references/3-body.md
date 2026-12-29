@@ -115,19 +115,20 @@ what the design left open, every decision made in a person's place included.
      design's section 11 is not empty: its `Adopted as` in place of `Chosen`, and what Notes says);
    - the plan's `Plan decisions` rows (`PL-`): `Question`, `Chosen`, `Over`, `Basis`, `Tasks`;
    - the rows of `rulings.md` (`R-`): `Decision`, `Reason`, `Task`;
+   - the `[approved <date>]` lines of `<run>/reapproval.md` (`-- <skill>` at the end) that no row above records;
    - the rows of the design's section 11 whose `Handled in` starts `out of scope:` and its `Withdrawn in the
      trace:` line;
    - the tasks of the plan that were withdrawn after they had a commit (`progress.md` has `withdrawn` and a
      commit that is not `none`);
    - every check of `<run>/finalize/checks.md` whose Result is `fail` and that was pushed anyway (alone only, 1.5
      of `references/1-checks.md`): the check and its failing output in one line.
-2. Check them against `gate.md`: each decision has a `[decide]` line. A `[decide]` line that none of the tables
+2. Check them against `gate.md`: each decision has a `[decide]` line, except a `user decision`. A `[decide]` line that none of the tables
    explains becomes an entry of its own, in the line's own words.
 3. Compare the files that the design's section 3 names (with `(new)` after a file to be created) with the diff. A
    changed file that the design does not name, and a named file that the diff does not hold, are each an entry.
    In the chain write one `[decide]` line (`finalize: design files`) that lists them.
 4. Write one table: `ID | Decision | Instead of | Applied in | Status`.
-   - `ID`: the `P-`, `PL-` or `R-` ID, `§3` for a file difference, `§11` for an out-of-scope row, `check` for a
+   - `ID`: the `P-`, `PL-` or `R-` ID, `§3` for a file difference, `§11` for an out-of-scope row, `asked` for a line of `reapproval.md`, `check` for a
      check that failed and was pushed anyway.
    - `Instead of`: the conflicting value, the alternative it was chosen over, what the design says, or (`check`)
      `every local check passing`.

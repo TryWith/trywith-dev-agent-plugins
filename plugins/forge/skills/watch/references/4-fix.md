@@ -9,6 +9,8 @@ Step 0 checked) are as in the earlier steps. The `[blocked]` lines of this file 
 
 ## 4.1 Before the first edit
 
+Classify every item first (4.2), and ask about a fix that would change what a person settled (4.2).
+
 Read the repository's own rules (`CLAUDE.md`, its testing and contributing documents) once per
 call, before the first fix. Then check that this checkout is the PR head and that nothing
 tracked is changed:
@@ -77,6 +79,14 @@ Guardrails:
   **Ambiguous** for a thread or a review: ask, do not guess. A failing check has no thread to
   ask in: in the chain it is **parked** (4.4), and alone you say so in the progress line and
   try again at the next check.
+
+**A fix that changes what a person settled** (what the Issue states as decided, a `user decision`, a line of
+`<run>/answers.md`, an answered line of `<run>/reapproval.md`), for a comment or for a failing check, is not made on the comment's word, whoever wrote it.
+Look for these in **all** items of the check, failing checks too, before the first edit (4.1): ask then, as `../develop/references/4-reapproval.md` (from
+this skill's directory) says, while nothing is committed. One that shows only later: take back your own edits for it, finish the other fixes
+through 4.6 and 3.5 (push, reply, verify), then ask: a commit that is not pushed would stop the next check. After the answer start a new check at 2.1. Alone,
+do not wait: make no fix, ask in the thread, and say it in the report. Refused: reply with the decision and resolve the thread as Invalid;
+a failing check: park it (4.4) with a `[decide]` line that names the decision.
 
 A "changes requested" review cannot be resolved, and this skill never dismisses one. Do **not**
 re-request review after a fix: that is the person's to do.

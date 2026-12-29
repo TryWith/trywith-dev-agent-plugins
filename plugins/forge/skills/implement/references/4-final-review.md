@@ -50,7 +50,8 @@ change no code, no test and no plan, and you write no file except your report,
 <run>/tasks/final-review.md. You do run commands.
 
 Read first: <run>/tasks/final.diff, <run>/tasks/final-checks.md, the plan, the design,
-<run>/trace.md, <run>/answers.md and <run>/testcases.md (if present), <run>/progress.md, <run>/rulings.md,
+<run>/trace.md, <run>/answers.md, <run>/testcases.md and <run>/reapproval.md (if present; an
+`[approved]` line of it replaces what the trace, the design or the plan says), <run>/progress.md, <run>/rulings.md,
 <run>/ledger.md, <run>/gate.md, <run>/tasks/minor.md, <run>/tasks/lessons.md, and in
 <run>/tasks/ the briefs, reports, records and task reviews. Places to look hardest:
 <places>.

@@ -20,11 +20,12 @@ line, with `skipped` in place of the detail. The time comes from `date -u +%Y-%m
 - <time> back <step> <IDs>              a fix request sent the run back to <step>
 - <time> return <n>                     the n-th way back from watch to verify in this pass (1.7)
 - <time> gate <sha>                     the gate report for <sha> was given
-- <time> approved <sha> merge=<none|squash|merge|rebase> issues=<follow-up numbers|none> restore=<ledger rows|none> skip=<write-back targets|none> ready=<yes|no>
+- <time> approved <sha> merge=<none|squash|merge|rebase> issues=<follow-up numbers|none> restore=<ledger rows|none> skip=<target numbers|none> ready=<yes|no>
 - <time> status <state>                 forge/verify after the gate: success, unchanged or skipped
 - <time> ready <done|skipped>
 - <time> ci <passed|none|not-run|known|failed|waiting|skipped>   the CI after the approval (2.5, 2.11)
-- <time> wrote <k>                      write-back target <k> done (its list is develop/writeback-<k>.md)
+- <time> wrote <k>                      write-back target <k> (its number in the plan, never used twice) done (its list is develop/writeback-<k>.md)
+- <time> wrote <k> skipped             the person left target <k> out when asked again (2.6)
 - <time> body-links
 - <time> issue <k>=#<number>
 - <time> restored <ledger rows>
@@ -54,7 +55,7 @@ are done, although their records are gone.
 
 ## 3.3 Read where the run is
 
-With the Read tool, from `<run>`: `active`, `stage`, `progress.md`, `gate.md`, `answers.md`,
+With the Read tool, from `<run>`: `active`, `stage`, `progress.md`, `gate.md`, `answers.md`, `reapproval.md`,
 `approval`, `evidence/latest`, `develop/log.md`. Any may be missing. Then:
 
 1. **The branch.** `git branch --show-current` must equal `branch` in `active`. If it does not, and
@@ -69,6 +70,10 @@ With the Read tool, from `<run>`: `active`, `stage`, `progress.md`, `gate.md`, `
 4. Do not call the skills "to see what they say": call one only for the step that is not done.
 
 ## 3.4 Where to continue
+
+**First, a `[waiting]` line in `<run>/reapproval.md`:** the run stopped to ask. The person's last message answers it: record it
+(4.3 of `4-reapproval.md`). Otherwise ask it again (4.2) and end the turn. **Then each `[approved]` or `[kept]` line with no `; done`:** its answer may be carried
+out only in part. The step below that is not done finishes it; when none is left before the gate, 2.1 of `2-gate.md` does.
 
 Choose by `stage`, then check it against the files. When `stage` is missing, empty or not one of the
 words, ignore it and start from the table's first step that is not done.

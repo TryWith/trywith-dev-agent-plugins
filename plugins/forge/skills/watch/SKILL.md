@@ -75,6 +75,7 @@ will see it, and neither waited for nor counted as a problem in the chain.
   with the reason, and is also a `[decide]` line in the chain. Say "difference" until you have checked
   that the Issue, the design or Figma does not ask for it. State a cause only after you reproduced the
   failure or read the failing output yourself.
+- **Never change what a person settled without asking again**, in the chain too: `references/4-fix.md`, 4.2.
 - **Before you claim anything, and before you finish (G8).**
   - Say "clear" only when the CI checks, the open review threads and the active "changes requested"
     reviews were all read in this check, at the PR head that this check read, and, in the chain, every
@@ -151,7 +152,7 @@ Whether a `<run>/active` exists that is not for another PR tells you which one y
 
 | | Alone (`active` is absent) | In the chain (`active` exists) |
 |---|---|---|
-| Questions | only in Step 0 (which PR of several); in the loop never: a choice that only the user can make is a sentence in the report | never ask: write the `gate.md` line, go on |
+| Questions | only in Step 0 (which PR of several); in the loop never: a choice that only the user can make is a sentence in the report | never ask (except 4.2): write the `gate.md` line, go on |
 | `stage` | not written | write `watch` |
 | A CI run that needs approval (`waiting`, `action_required`) | one desktop notification, then hold | `[waiting]` line, not counted as a problem, no waiting |
 | A review requested from a person and not given | not looked at | `[waiting]` line, not counted |
@@ -159,7 +160,7 @@ Whether a `<run>/active` exists that is not for another PR tells you which one y
 | A "changes requested" review | answered or fixed; it counts while it is active (2.4) | the same answer or fix, then a `[waiting]` line while it stands; not counted |
 | A failing check that no push can change, a pending check that has stuck, or a fix that did not work twice | tried (or held) again at the next check; a stuck check holds the loop, with a notification | **parked** (`parked.tsv`): a `[waiting]` line, not counted. A thread or a review that two pushes did not settle is asked about, then waits |
 | After a push | wait 30 seconds; nothing verifies the pushed commit, and the report says so | run `/forge:verify` on the pushed commit before the next check |
-| Ends with | the final report and a desktop notification | control goes back to `/forge:develop`, which reads `gate.md`, runs `check-head` and, when the PR head is not the verified commit, runs `/forge:verify` again |
+| Ends with | the final report and a desktop notification | control goes back to `/forge:develop`, which checks the head again |
 
 Alone, if you cannot ask in Step 0 (no question tool, or a non-interactive run), behave as in
 the chain for the questions and say so in the report.

@@ -46,7 +46,7 @@ docs/forge/specs/<date>-<topic>-design.md
   and the commit of 2.6 (or its new version line in `local-docs.md`), as an update.
 - **What the default branch changed.** `<run>/base-changes.md`, when it exists, names the decisions whose reason
   `/forge:develop` found gone after the default branch moved: `- <id>: <what it rested on>; now <the fact> (<commit>,
-  <file>:<line>)`. A person's answer to the same ID wins; the `baseline` line and a `PL-` line are the plan's. For each other line, open the place it names, then decide again from what is there now:
+  <file>:<line>)`. A line that ends `; decided <YYYY-MM-DD>: <decision>` holds a person's new decision: apply it like a line of `answers.md`, with that date. Otherwise a person's answer to the same ID wins; the `baseline` line and a `PL-` line are the plan's. For each other line, open the place it names, then decide again from what is there now:
   - `D-<n>`: as for a new decision. The former Chosen goes to Over, and Basis names the commit.
   - `P-<n>`: use the order rule of the trace (Issue decision, Figma, documents, current code), and read the sources as of
     today: "the existing display" or "as today" means what exists now, and a choice made only because something was missing
