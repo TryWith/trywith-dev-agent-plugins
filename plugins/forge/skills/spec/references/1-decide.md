@@ -35,12 +35,18 @@ or a folder: find out, and let the person decide.
 ## 1.2 What exists (Step 2)
 
 Below, `<remote>` is the remote whose address is `<owner>/<repo>` (`git remote -v`): in a clone of a fork it is often not
-`origin`. None has that address: give `git fetch` the address itself, with `'+refs/heads/<branch>:refs/remotes/forge-spec/<branch>'`,
-and write `forge-spec` for `<remote>` in the names of branches.
+`origin`. None has that address: give `git fetch` the address itself, and write `forge-spec` for `<remote>` in the names of
+branches (`refs/remotes/forge-spec/<branch>`, `forge-spec/<branch>`).
 
-**Files of the repository**, code and documents alike, are read from the default branch as it is on the remote
-(`git fetch '<remote>'`, then `git show` and `git grep` on `<remote>/<default branch>`), not from the branch you happen to be
-on; note the commit. What only the current branch or the working tree has is shown apart, as not yet on the default branch.
+**Files of the repository**, code and documents alike, are read from the default branch as it is on the remote, not from the
+branch you happen to be on. Fetch it by name, because a clone of a single branch does not bring it otherwise:
+
+```bash
+git fetch '<remote>' '+refs/heads/<default branch>:refs/remotes/<remote>/<default branch>'
+```
+
+Then `git show` and `git grep` on `<remote>/<default branch>`; note the commit. The fetch failed: say that what you read may be
+old. What only the current branch or the working tree has is shown apart, as not yet on the default branch.
 
 1. The document of this feature, if there is one, and of the features next to it. Two documents for one feature
    is what to avoid: an existing one is updated.
