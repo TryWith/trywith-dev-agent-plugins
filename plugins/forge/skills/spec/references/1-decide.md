@@ -34,6 +34,20 @@ or a folder: find out, and let the person decide.
 
 ## 1.2 What exists (Step 2)
 
+Below, `<remote>` is the remote whose address is `<owner>/<repo>` (`git remote -v`): in a clone of a fork it is often not
+`origin`. None has that address: give `git fetch` the address itself, and write `forge-spec` for `<remote>` in the names of
+branches (`refs/remotes/forge-spec/<branch>`, `forge-spec/<branch>`).
+
+**Files of the repository**, code and documents alike, are read from the default branch as it is on the remote, not from the
+branch you happen to be on. Fetch it by name, because a clone of a single branch does not bring it otherwise:
+
+```bash
+git fetch '<remote>' '+refs/heads/<default branch>:refs/remotes/<remote>/<default branch>'
+```
+
+Then `git show` and `git grep` on `<remote>/<default branch>`; note the commit. The fetch failed: say that what you read may be
+old. What only the current branch or the working tree has is shown apart, as not yet on the default branch.
+
 1. The document of this feature, if there is one, and of the features next to it. Two documents for one feature
    is what to avoid: an existing one is updated.
 2. The screens where they are drawn, if they are (Figma: every page by name, the frames of this feature in full, the
@@ -42,12 +56,39 @@ or a folder: find out, and let the person decide.
    code does and no document says is worth showing to the person.
 4. An Issue or a link that was given: all of it, with its comments. What does not open is told to the person now,
    with the reason.
+5. **The open PRs**, drafts too: somebody may be building or changing the same thing now. Look at titles, branches and files:
 
-5. **What a change affects.** Search each place for the old wording, value or screen name, and list what depends on it:
+   ```bash
+   gh pr list -R '<owner>/<repo>' --state open --limit 200 --json number,title,headRefName,baseRefName,isDraft,url,files
+   ```
+
+   Reached the limit: raise it. The list names at most 100 files of a PR: one that shows 100 may touch more, so judge it by
+   its whole diff (`--stat`).
+   Read each one that touches the same screen, feature, rule or document: its text, comments and reviews, the comments on
+   its lines, and its diff (of a large one, the files of this subject).
+
+   ```bash
+   gh pr view <n> -R '<owner>/<repo>' --json title,body,isDraft,baseRefName,headRefOid,comments,reviews
+   gh api 'repos/<owner>/<repo>/pulls/<n>/comments' --paginate --jq '.[] | [.path,.user.login,.body] | @tsv'
+   git fetch '<remote>' '+refs/heads/<base>:refs/remotes/<remote>/<base>'
+   git fetch '<remote>' 'refs/pull/<n>/head' && git diff '<remote>/<base>...FETCH_HEAD'
+   ```
+
+   `<base>` is the PR's own `baseRefName` (only `A-Za-z0-9._/-`), not always the default branch: a PR can stand on another PR,
+   and that one's changes are not its own. `no merge base` in a shallow clone: `git fetch --unshallow '<remote>'`, then fetch the
+   PR and compare again. Still no diff: tell the person that the diff of this PR was not read.
+
+   What a PR holds is **work in progress**, not a decision and not how it works today: it can still change or be closed. Note
+   it in `notes.md` as such, with the number and the commit. It goes against the request or an agreed document:
+   show both and ask which one holds. That it differs from the default branch is what a PR is: say what it changes, and ask
+   nothing. Never change the PR or comment on it. None found: say so, and what you searched. The list could not be read: say
+   that instead, never "none".
+6. **What a change affects.** Search each place for the old wording, value or screen name, and list what depends on it:
    other documents, screens that use the same component, the API definition and the schema, the code and its tests, and open
-   Issues and PRs that build on it. Each one: has to change, may have to, or only mentions it.
+   Issues and the PRs of point 5 that build on it. Each one: has to change, may have to, or only mentions it.
 
-Tell the person in a few lines what exists today, what the request would touch, and what surprised you.
+Tell the person in a few lines what exists today, what is being changed in an open PR (number, title, what it
+does to this subject), what the request would touch, and what surprised you.
 
 ## 1.3 The purpose, then the way (Step 3)
 
