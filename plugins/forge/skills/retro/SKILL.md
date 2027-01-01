@@ -131,6 +131,7 @@ This skill reads the run's records and changes none of them but its own lines of
 | `cause.md`, `causes/` | `/forge:debug` | reads them |
 | `progress.md`, `rulings.md`, `ledger.md`, `tasks/` | `/forge:implement` (`ledger.md` also verify) | reads them; in `tasks/` only the files named in 1.2 |
 | `answers.md`, `approval` | `/forge:develop`, after the gate | reads them |
+| `reapproval.md` | the skill that asked | reads it |
 | `evidence/latest`, `evidence/<sha>/result.json`, `verify.md` | `/forge:verify` | reads them |
 | `watch/` | `/forge:watch` | reads `asked.tsv` only |
 | `gate.md` | every skill | reads it, and adds and rewrites its own lines (format below) |

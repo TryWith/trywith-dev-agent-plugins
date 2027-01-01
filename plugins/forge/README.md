@@ -2,7 +2,7 @@
 
 **English** | [日本語](./README.ja.md) | [中文](./README.zh-CN.md)
 
-Give forge a GitHub Issue number, and the AI takes it to a tested pull request: it reads the sources, designs, plans, implements, opens the PR, tests it on real screens and handles the reviews. It waits for your approval once, before the merge, and it does not merge unless you tell it to.
+Give forge a GitHub Issue number, and the AI takes it to a tested pull request: it reads the sources, designs, plans, implements, opens the PR, tests it on real screens and handles the reviews. It waits for your approval before the merge, and it does not merge unless you tell it to.
 
 It is a plugin for AI coding agents, built for Claude Code.
 
@@ -34,7 +34,7 @@ flowchart TD
     class gate person
 ```
 
-It waits for your reply only at the yellow box, the final approval. If it cannot continue, for example because a tool is missing or a step did not finish, it stops earlier and tells you why.
+It normally waits for your reply only at the yellow box, the final approval. If the work would have to differ from something you already decided, it stops there and asks you again first. If it cannot continue, for example because a tool is missing or a step did not finish, it stops earlier and tells you why.
 
 ## Getting started
 
@@ -51,7 +51,7 @@ It waits for your reply only at the yellow box, the final approval. If it cannot
    /forge:develop 123
    ```
 
-3. **Wait for the final approval.** forge reports after each step and does not ask questions along the way. When a decision is needed, it makes a provisional one and shows you all of them at the final approval.
+3. **Wait for the final approval.** forge reports after each step and does not ask questions along the way, unless something you already decided would change. When a decision is needed, it makes a provisional one and shows you all of them at the final approval.
 
 4. **Check the result and reply** in your own words. See [Final approval](#final-approval).
 

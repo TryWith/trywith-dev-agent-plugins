@@ -44,6 +44,10 @@ looked at or reported, or a behaviour called a defect that the specification ask
   dismiss it as out of scope, already that way before, harmless, or a matter of shared code. Write it to
   `<run>/gate.md`; alone, ask the user on the spot instead. A find outside this Issue becomes a
   `[follow-up]` line with a draft title; the new Issue is created only after approval, by someone else.
+- **Never change what a person settled without asking again**, in the chain too. Settled: what the Issue states as
+  decided, a `user decision`, a line of `<run>/answers.md`, an answered line of `<run>/reapproval.md` (an `[approved]`
+  one takes the place of what the documents say; the newest decision counts). Before you do otherwise or leave it out, stop, ask and
+  record the answer as `../develop/references/4-reapproval.md` (from this skill's directory) says, alone too.
 - **Do not call something a defect on a hunch.** Say "difference" until you have checked that the Issue,
   the design or Figma does not ask for it. A statement about how the current code behaves is a fact only
   when you read the exact lines or ran it; otherwise say it is unverified. State a cause only after you
@@ -110,7 +114,7 @@ Other forge skills and the forge hooks read these files, so their names are fixe
 
 | | Alone (`active` is absent) | In the chain (`active` exists) |
 |---|---|---|
-| Questions | ask the user on the spot | never ask: decide provisionally, append to `gate.md`, go on |
+| Questions | ask the user on the spot | never ask (but for a change to what a person settled): decide provisionally, append to `gate.md`, go on |
 | Ends with | a report in the conversation; nothing further is started | control goes back to `/forge:develop`, which reads `trace.md` and `gate.md` |
 
 Alone, if you cannot ask (no question tool, or a non-interactive run), behave as in the chain and say so

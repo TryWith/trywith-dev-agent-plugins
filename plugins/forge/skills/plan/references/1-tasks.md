@@ -98,7 +98,7 @@ Goal: the facts the plan is written from. Step 5 (`references/2-write.md`) write
    ```
 
    `<n>` or `<m>` is unknown, or the command cannot run: with no task `done`, write the baseline as sub-step 7 of 1.5 says; with one
-   `done`, the count now holds this PR's own tests, so write `cannot run here: <reason>`. The calculation goes into the report. For a `PL-` line, open the place it names and decide the row again (Basis names the commit), unless its Basis
+   `done`, the count now holds this PR's own tests, so write `cannot run here: <reason>`. The calculation goes into the report. For a `PL-` line that ends `; decided <YYYY-MM-DD>: <decision>`, apply that decision as a `PL-` answer with that date (1.3). For any other, open the place it names and decide the row again (Basis names the commit), unless its Basis
    starts with `user decision`. Update the plan as after an answer (1.3), and say in the report
    what each line changed or why nothing does.
 

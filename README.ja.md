@@ -15,7 +15,7 @@ AI コーディングエージェント向けの開発用プラグイン集で�
 
 | プラグイン | できること |
 |---|---|
-| [`forge`](./plugins/forge/README.ja.md) | GitHub の Issue から、動作確認済みの Pull Request ができるまでを AI が進めます。あなたの承認を待つのは、マージ前の 1 回だけです。設計書のレビューや、PR の最終レビューの準備もできます。 |
+| [`forge`](./plugins/forge/README.ja.md) | GitHub の Issue から、動作確認済みの Pull Request ができるまでを AI が進めます。マージの前に、あなたの承認を待ちます。設計書のレビューや、PR の最終レビューの準備もできます。 |
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420}}}%%

@@ -15,7 +15,7 @@ This repository is a plugin marketplace. There is one copy of each plugin, and e
 
 | Plugin | What it does |
 |---|---|
-| [`forge`](./plugins/forge) | The AI takes a GitHub Issue to a tested pull request and waits for your approval once, before the merge. It can also review design documents and prepare a PR for your final review. |
+| [`forge`](./plugins/forge) | The AI takes a GitHub Issue to a tested pull request and waits for your approval before the merge. It can also review design documents and prepare a PR for your final review. |
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420}}}%%

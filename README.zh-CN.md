@@ -15,7 +15,7 @@
 
 | 插件 | 功能 |
 |---|---|
-| [`forge`](./plugins/forge/README.zh-CN.md) | AI 从 GitHub Issue 一直做到经过测试的 PR，只在合并前等待你批准一次。还可以评审设计文档，并为 PR 的最终评审做准备。 |
+| [`forge`](./plugins/forge/README.zh-CN.md) | AI 从 GitHub Issue 一直做到经过测试的 PR，并在合并前等待你的批准。还可以评审设计文档，并为 PR 的最终评审做准备。 |
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 420}}}%%

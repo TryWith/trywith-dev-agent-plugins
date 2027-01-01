@@ -25,7 +25,7 @@ the code, because nobody said first what it must show; a trace row quietly left 
 
 - **Writes stay small.** Write only the design document, `<run>/gate.md`, `<run>/case-review.md` (by the second reader), `<run>/local-docs.md` when the
   document stays out of git (2.6 in `references/2-document.md`) and, in the chain, `<run>/stage`. Never edit
-  `trace.md` or `answers.md`; make no push, PR, comment, merge, or edit of an Issue, Figma or a document, even
+  `trace.md` or `answers.md` (but for 4.3 of `../develop/references/4-reapproval.md`); make no push, PR, comment, merge, or edit of an Issue, Figma or a document, even
   in the chain. Commit the design document, by name (or keep it local where the repository does not want it
   in git), and nothing else; in the chain, calling `/forge:develop` approved that commit. (`/forge:trace`, when Step 1 calls it, writes its own files.)
 - **Use the connected MCP server** for every service that has one (Figma, Outline or another wiki, a browser, a
@@ -48,6 +48,10 @@ the code, because nobody said first what it must show; a trace row quietly left 
   a matter of shared code. Write it to `<run>/gate.md`; alone, ask the user on the spot. A trace row the design
   leaves out is `out of scope` with its reason, and a `[decide]` line. A find outside this Issue becomes a
   `[follow-up]` line with a draft title; the new Issue is created only after approval, by someone else.
+- **Never change what a person settled without asking again**, in the chain too. Settled: what the Issue states as
+  decided, a `user decision`, a line of `<run>/answers.md`, an answered line of `<run>/reapproval.md` (an `[approved]`
+  one takes the place of what the documents say; the newest decision counts). Before you do otherwise or leave it out, stop, ask and
+  record the answer as `../develop/references/4-reapproval.md` (from this skill's directory) says, alone too.
 - **Do not call something a defect on a hunch.** Say "difference" until you have checked that the Issue, the
   trace or Figma does not ask for it. A statement about how the current code behaves is a fact only when you
   read the exact lines or ran it; otherwise write that it is unverified. State a cause only after you
@@ -110,7 +114,7 @@ Other forge skills and the forge hooks read these files, so their names are fixe
 | `stage` | the skill that is working (one word) | writes the word `design` only when `active` exists |
 | `trace.md` | `/forge:trace` | reads it in full; never edits it |
 | `cause.md` | `/forge:debug`, for an Issue that reports a defect | reads it when it exists (`references/1-questions.md`, 1.1); never writes it |
-| `answers.md` | `/forge:develop`, after the gate (lines `- <T-, P-, D- or PL- id>: <decision> (user decision <YYYY-MM-DD>)`) | reads it when it exists, and applies each `T-`, `P-` and `D-` line (`references/2-document.md`, 2.1); skips the `PL-` lines, which belong to `/forge:plan`; never writes it. No file means no answers |
+| `answers.md` | `/forge:develop`, after the gate (lines `- <T-, P-, D- or PL- id>: <decision> (user decision <YYYY-MM-DD>)`) | reads it when it exists, and applies each `T-`, `P-` and `D-` line (`references/2-document.md`, 2.1); skips the `PL-` lines, which belong to `/forge:plan`; never writes it, but for 4.3 of `../develop/references/4-reapproval.md`. No file means no answers |
 | `base-changes.md` | `/forge:develop`, when the default branch moved before anything was built | reads it when it exists, and decides those rows again (`references/2-document.md`, 2.1); never writes it |
 | `gate.md` | every skill | adds and, for its own lines, rewrites lines (format below) |
 
@@ -124,7 +128,7 @@ path and version (2.6).
 
 | | Alone (`active` is absent) | In the chain (`active` exists) |
 |---|---|---|
-| Questions | ask the user on the spot | never ask: decide provisionally, append to `gate.md`, go on |
+| Questions | ask the user on the spot | never ask (but for a change to what a person settled): decide provisionally, append to `gate.md`, go on |
 | Review | `/forge:review-design <path>`: it puts the findings to the user | `/forge:review-design <path> --report-only`, then you fix the findings yourself |
 | Ends with | a report in the conversation; nothing further is started | control goes back to `/forge:develop`, which reads the design document and `gate.md` |
 

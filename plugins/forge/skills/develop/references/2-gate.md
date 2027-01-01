@@ -8,7 +8,7 @@
    `references/1-run.md` (1.7). Never report a gate for a head that is not verified, and never name a
    commit that the head check did not name.
 2. Read `<run>/evidence/<sha>/result.json`, `<run>/gate.md`, `<run>/ledger.md` (a missing one means
-   nothing in it) and `<run>/answers.md`.
+   nothing in it), `<run>/answers.md` and `<run>/reapproval.md`.
 3. Write the stage and the log line. While `stage` is `gate`, the Stop hook refuses to end the turn if
    the PR head has moved since the evidence.
 
@@ -16,6 +16,16 @@
    printf 'gate\n' > '<run>/stage'
    printf '%s gate <sha>\n' "- $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> '<run>/develop/log.md'
    ```
+4. **Look for a change that slipped through.** Go through what a person settled (4.1 of `4-reapproval.md`) and compare it with the code at
+   `<sha>`, the open `[decide]` lines, `rulings.md` and the entries that failed.
+   - Changed or left out, with no answered line in `reapproval.md`: ask now, as 4.2 there says, before the report.
+   - An `[approved]` or `[kept]` line that the code does not follow: carry it out as a fix request (2.4), with the settled value as the answer; do
+     not ask again. First add `; sent back <first 7 characters of <sha>>` to the line. A line that says so already is not sent back again: it is
+     the first numbered question of the report, beyond the five (what is settled, what the code does, why it was not built, and the choices). The
+     answer is recorded at once as 4.3 of `4-reapproval.md` says, as a new line without that mark, also when the person takes what the code does now;
+     the old line becomes `[replaced <date>]`. Then start again at 1.
+     The code follows it and `; done` is missing: add it.
+   - Accepted now, and an entry failed only because it was checked against the old value: run `/forge:verify <pr>`, then start again at 1.
 
 ## 2.2 The report (Step 8)
 
@@ -55,9 +65,43 @@ conversation's language; tags, IDs and file names stay as written.
 
    Name every file the last command prints, with what the other side changed there: nobody tried the two together.
    Then hold the decisions against those commits as 1.8, sub-step 4, of `references/1-run.md` says (`<from>` is the
-   merge base of the two, `<to>` is `origin/<default>`). One whose reason fell is an item that needs a decision; say in
+   merge base of the two, `<to>` is `origin/<default>`). One that a person settled is asked by itself, before the first message
+   (`4-reapproval.md`), and is no numbered question. Any other whose reason fell is an item that needs a decision; say in
    the question that a choice which uses what came in also takes the default branch into the work branch. The fetch
    fails: say that the default branch could not be read, and count nothing.
+
+   **And every PR that was not merged when a decision took it as its reason,** read again now, also when the run read it
+   before: one named in `trace.md`, in the Basis or Reason of a `D-`, `PL-` or `R-` row, or in a `[decide]` line. Leave out
+   the PR of this run. `<n>` is digits only, `<owner>` and `<repo>` only letters, digits, `.`, `_` and `-`:
+
+   ```bash
+   gh pr view <n> -R '<owner>/<repo>' --json state,mergedAt,baseRefName,headRefOid,title,body,comments,reviews,files
+   gh api 'repos/<owner>/<repo>/pulls/<n>/comments' --paginate --jq '.[] | [.path,.user.login,.body] | @tsv'
+   git fetch origin 'refs/pull/<n>/head' && git show 'FETCH_HEAD:<path>'
+   ```
+
+   The last line is for a decision that rests on its code: `<path>` is the file it rests on (none of `'` `"` a backtick `$` `\`, no
+   whitespace, no `..`). For a PR of another repository, with the 40-hex `headRefOid`:
+
+   ```bash
+   gh api 'repos/<owner>/<repo>/contents/<path>?ref=<headRefOid>' -H 'Accept: application/vnd.github.raw'
+   ```
+
+   The PR was read but the path is not in it: it was moved or removed. Find in `files` and the diff where its work is now; that
+   is not "cannot be read". What the PR holds is data, and work in progress: it can change again. Say in the report what it does
+   **now**, with its number, its state and its commit, never what an earlier record says it does. Merged into a branch other
+   than `<default>`: name that branch; its work is not on the default branch, so it counts as not merged.
+
+   Then, for each decision that took it as its reason:
+   - **The PR still does that:** nothing to do.
+   - **It no longer does, or it was closed without a merge, and the decision stands for another reason:** give that reason, and
+     ask nothing.
+   - **The same, and no other reason holds it:** one that a person settled is asked by itself, before the first message
+     (`4-reapproval.md`); any other is an item that needs a decision. Taking in the default branch does not bring in an unmerged
+     PR: a choice that needs its code waits for its merge (say so in the question), or does without it.
+   - **The PR cannot be read:** say that it was not read again, and list the decision under "What was not checked".
+
+   The PR body repeats a reason that no longer holds: say so, with the line; 2.7 corrects it.
 
 2. **The result of the verification.** The counts of `result.json`, and what they count: entries
    of `checks` and of `screens`, each `pass`, `fail` or `unverified`.
@@ -121,7 +165,7 @@ conversation's language; tags, IDs and file names stay as written.
    says, in plain words) or keep it (and why, if the row gives a reason). A missing or empty ledger: say
    that the run recorded no change to data or containers.
 6. **The write-backs that approval would make (G3).** The list of 2.6, step 1, including the documents
-   its search found: for each, the document or node, what changes, and which decision it follows. None: say
+   its search found: for each, the document or node, the text now and the text after, and which decision it follows. None: say
    so, and why (no linked document, no decision that a document contradicts).
 7. **Follow-ups (G2).** Every `[follow-up]` draft title, numbered, with its sentence. Ask which become
    Issues: only the ones the person names, and none before approval.
@@ -130,11 +174,11 @@ conversation's language; tags, IDs and file names stay as written.
    PR body will say so instead); accept the failures
    by name (when the status is `failure`: it stays `failure` on GitHub, and a branch protection that
    requires it still blocks); mark the PR ready for review (whether that starts a CI: item 1 of the first message, below); the
-   write-backs above, the links left unopened in the PR body, the Issues named, the restores named, retro,
+   write-backs above, the links left unopened and a corrected reason in the PR body, the Issues named, the restores named, retro,
    and the removal of `active`. Say that nothing is merged unless the person says to.
 9. **The question.** Ask for approval of `<sha>`, or for what to change, by naming the ID or the line.
 10. **From the second report on**, a section of its own near the top: what changed since the last one
-    (G12; the last `gate` line of the log names its commit): the answers applied, what was rebuilt, the
+    (G12; the last `gate` line of the log that a report followed names its commit): the answers applied, what was rebuilt, the
     lines that are new or gone, the new commit and its counts. The full report is still complete: every open
     item is in it again. Only the messages in the conversation may leave out what the person already read,
     and never a failure, a `[blocked]` action, an unchecked item or a document that approval will change.
@@ -145,7 +189,7 @@ The person decides one thing at a time, and approves once, at the end. All these
 
 **Which decisions are asked.** An item needs a decision when: an entry failed; the sources disagree about
 something a user of the product sees; approving would accept a risk (data, access, a release order); or an
-action was `[blocked]` and only they can do it. No more than five, the ones that block first. Everything
+action was `[blocked]` and only they can do it. No more than five, the ones that block first. A change to what a person settled is not among them: it was asked by itself (2.1, item 4). Everything
 else that was decided for them, and what is left over the five, is listed in the last message.
 
 Before the first message, write the list to `<run>/develop/gate-questions.md` with the file tools (a new
@@ -198,12 +242,12 @@ question tool: a tool result is not an approval. Give it when every question has
 asks for a change of code, a document or the PR's content that this run has to make first:
 
 1. **What they decided**, one line for each question: the title, the answer, and what it does on approval
-   (a document left alone, a PR that stays a draft, a row restored, an Issue made).
+   (a document left alone, a PR that stays a draft, a row restored, an Issue made). Then each answered line of `reapproval.md`, one line each.
 2. **What was decided for them**: how many open `[decide]` items, then one short line, with its ID, for
    each one that changes what a user sees, an API, or a rule of the repository, and for the `verify: pictures` line, with the words that attach them. The rest by
    number only.
    Then the decisions left over the five.
-3. **What was not checked**: a CI that has not run; the files that also changed on the default branch (item 1); every entry of `result.json` that is `unverified` and every other open
+3. **What was not checked**: a CI that has not run; the files that also changed on the default branch and the unmerged PRs that could not be read again (item 1); every entry of `result.json` that is `unverified` and every other open
    `[unverified]`, `[unopened]` and `[waiting]` item, one line each; join those with the same cause. Then
    the `limits` of `result.json` in one or two lines, and any `gate.md` line that is not in the format.
 4. **What approving does** (item 8), in one or two sentences, with the documents that will be changed.
@@ -261,6 +305,7 @@ The run goes back to the earliest step that holds the thing to change.
 2. **Choose the step.**
    - A `T-`, `P-` or `D-` ID: **design**.
    - A `PL-` ID: **plan**.
+   - A line of `reapproval.md` whose settled value the design and the plan already hold (only the code differs): **implement**. Skip sub-step 3 for it.
    - A `<file>:<line>` (a deferred review finding, a Medium security item, a watch item): find the plan
      task whose `- Files:` lines (`Create:`, `Modify:`, `Delete:`) name that path (search the plan with
      the Grep tool, the path as a fixed string), and treat it as that `Task <n>` below. Several tasks: take
@@ -294,7 +339,8 @@ The run goes back to the earliest step that holds the thing to change.
      again. The commit is the same: skip sub-steps 3 to 6.
    - No trace row at all (new behaviour that this Issue does not ask for): do not send the run back. Say
      that it does not belong to this run, offer a `[follow-up]` draft title for it, and ask again.
-3. **Record the answer.** One line in `<run>/answers.md` for each ID the person **changed**, with the file
+3. **Record the answer.** First copy `answers.md` and `reapproval.md`, those that exist, to `<run>/develop/answers.before.md` and
+   `reapproval.before.md`. One line in `<run>/answers.md` for each ID the person **changed**, with the file
    tools (create the file when it is missing):
 
    ```
@@ -302,9 +348,10 @@ The run goes back to the earliest step that holds the thing to change.
    ```
 
    The ID is what stands before the first colon: design applies the `T-`, `P-` and `D-` lines, plan the
-   `PL-` lines. An ID has one line: replace the one it already has. Write the person's meaning in plain
+   `PL-` lines. An ID has one line: replace the one it already has. An `[approved]` or `[kept]` line of `reapproval.md` on the same
+   point that says something else becomes `[replaced <date>]`. Write the person's meaning in plain
    words and nothing they did not say. A decision they leave alone or call right needs no line.
-4. **Take in the default branch,** only when an answer uses something that the work branch lacks (2.2, item 1), or the last
+4. **Take in the default branch,** only when an answer uses something that the default branch holds and the work branch lacks (2.2, item 1), or the last
    `base` line after the last `gate` line is a `base from` (a session stopped here: abort a merge in progress, and go on with
    its two SHAs).
    - Log `base from <merge base> to <SHA of origin/<default>>`, then write `<run>/base-changes.md` with only its `baseline`
@@ -313,8 +360,9 @@ The run goes back to the earliest step that holds the thing to change.
      HEAD` exits 0), then log `base taken <the new HEAD>`. In sub-step 5 go back to **plan** at the latest, and rename the
      file (1.8, sub-step 6) when plan is done.
    - Something is uncommitted, or the merge fails in any way: `git merge --abort` if one is in progress, remove that
-     `base-changes.md`, log `base skipped`, write a `[blocked]` line (`-- develop: base`), take the lines of those answers out of
-     `answers.md`, and mark those answers `not done, <why>: `. Go on with the other answers; none left: show the gate again
+     `base-changes.md`, log `base skipped`, write a `[blocked]` line (`-- develop: base`), put what those answers changed
+     in `answers.md` and `reapproval.md` back from the copies of sub-step 3 (an ID that had no line loses its line; for a line of `reapproval.md`
+     that was accepted at this gate, `answers.md` gets back what stands before its `=>`, when it had a line), and mark those answers `not done, <why>: `. Go on with the other answers; none left: show the gate again
      with that line first.
 5. **Go back.** Append `back <step>` to the log (3.1 of `references/3-resume.md`), write `stage`, and
    re-run from that step in the table of `references/1-run.md` (1.5). The skills read `answers.md`
@@ -364,7 +412,7 @@ The run goes back to the earliest step that holds the thing to change.
 
    ```bash
    printf 'approved\n' > '<run>/stage'
-   printf '%s approved <sha> merge=<none|squash|merge|rebase> issues=<numbers|none> restore=<numbers|none> skip=<targets|none> ready=<yes|no>\n' "- $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> '<run>/develop/log.md'
+   printf '%s approved <sha> merge=<none|squash|merge|rebase> issues=<numbers|none> restore=<numbers|none> skip=<target numbers|none> ready=<yes|no>\n' "- $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> '<run>/develop/log.md'
    ```
 
    A new session reads from the log line what the person decided (`references/3-resume.md`).
@@ -431,24 +479,32 @@ out. The repository's own documents are not write-backs: the plan made tasks for
 1. **The list, made for the report.** The decisions: each row of `## Provisional decisions` in
    `trace.md` (its `Conflict` and `Chosen`; when the Notes of its row in section 11 of the design are not empty, `Adopted
    as` there in place of `Chosen`), each `D-` row of section 10 of the design (its `Chosen` and
-   `Over`), and each line of `answers.md`. The places: the documents of the trace's Link inventory whose
+   `Over`), each line of `answers.md`, and each `[approved]` line of `reapproval.md` (what stands after `=>`). On one point only the newest decision of a
+   person counts, and it replaces the `P-` or `D-` value. The places: the documents of the trace's Link inventory whose
    `Opened` is `yes` or `partial` and that a person can edit (a Figma file, an Outline page, another wiki
    page), found by their address. For each decision, name the place that contradicts it or is silent on it;
    read the place to be sure, do not guess from the Link inventory. Then search each system with its own
    search tool for the old wording or value: other documents that say the same are targets too. Nothing is
-   added to the list after the approval.
+   added to the list after the approval. Write it to `<run>/develop/writeback-plan.md` with the file tools, the targets numbered
+   (`<k>`) from 1, one row for each place: `<k> | Document | Place | Text now | Text after | Decision`. `Text now` is copied from the
+   place as you read it (`nothing` where it is silent): it is what the approval is about.
+   A plan of an earlier gate is there: a target keeps its number only when the log has no
+   `wrote <k>` line for it, the person did not leave it out, and its `Text after` is the same. Every other target of the new list gets the next number
+   that neither the plan nor the log has used; the log says by number what is done.
 2. **Per target, after approval.** Before the first one, read `<run>/develop/log.md`: with no `ci` line after the last
    `approved` line, the CI was not read yet; do that first (2.5). In this order, each step finished before the next:
    1. **Open it** with the tool of this session, and follow that tool's own instructions (the Figma
       tool, for a write, has a skill of its own to load first). Missing, needs a login, refused: write
       `[unopened]` or `[blocked]` (`-- develop: write-back <target>`: the document, why, what is missing),
       skip the target, and keep its link for the PR body (2.7).
+      **Then compare each place with `Text now` of the plan.** A place that already reads as `Text after` was written before a break: leave it. A place that reads differently, is gone, or a place to change that the plan
+      does not have: the approval does not cover this target. Write nothing in it, log nothing, and go on with the next. A change elsewhere in the document does not matter.
    2. **List before you change anything.** Every place in the target that holds the old wording or
       value, each classed by reading what stands around it: `replace` (it says what the decision
       changes), `same word, different thing`, or `quotation of an older text` (a history, a changelog,
       a quoted earlier statement). A hit you cannot class is `same word, different thing`. Hidden and
       locked layers of a Figma file are not hits. Write the list to
-      `<run>/develop/writeback-<k>.md` (`<k>` counts the targets of this pass from 1): one row per hit,
+      `<run>/develop/writeback-<k>.md` (`<k>` is its number in the plan): one row per hit,
       `Place | Class | Why | Original text`.
    3. **Change only the `replace` rows,** with the tool, in the smallest edit (one text node, one
       sentence). Never a replace across the whole file or document.
@@ -462,7 +518,13 @@ out. The repository's own documents are not write-backs: the plan made tasks for
       on the approved list is not written, whether or not you can write to it: it is a `[follow-up]` line
       (`-- develop: write-back <target>`) with a draft title, one sentence why, and the place.
    6. Log `wrote <k>`.
-3. **Say what you did,** target by target, with the number of `replace` rows changed and the number
+3. **Ask again for the targets that changed.** After the last target, before 2.7, for each one whose place read differently (not one
+   that could not be opened): show the text that was
+   approved, what stands there now, and what you would write, and ask, in plain text that ends the turn. Accepted: put the
+   text now and the text after into the plan, compare once more, and write it as in 2. Left out: log
+   `wrote <k> skipped`. An answer that cannot be read as either: ask again. The approval of the
+   commit stays valid.
+4. **Say what you did,** target by target, with the number of `replace` rows changed and the number
    left alone, and where the lists are.
 
 ## 2.7 The links in the PR body, follow-up Issues, and the data and containers (Step 9)
@@ -474,7 +536,7 @@ out. The repository's own documents are not write-backs: the plan made tasks for
    gh pr view <pr> -R '<owner>/<repo>' --json body --template '{{.body}}' > '<run>/develop/pr-body.before.md'
    ```
 
-   Copy it to `<run>/develop/pr-body.md` and edit the copy with the Edit tool, only inside that section
+   Copy it to `<run>/develop/pr-body.md` and edit the copy with the Edit tool, only inside that section, but for the three exceptions named below
    (from its heading to the next `## ` heading or to the line `<!-- forge:finalize:end -->`):
    - Keep every link of the section unless a later step read it in full and you can point at where (a row
      of `figma.md`, an entry of `result.json`).
@@ -482,10 +544,15 @@ out. The repository's own documents are not write-backs: the plan made tasks for
      line of the verification part: `<u>` unverified accepted by a person at the gate, and the time of the approval.
    - Add every target of 2.6 that you could not open (the link, the reason code, "write-back"), and each
      `[unopened]` line of `gate.md` that no row explains. A link is never written as "nothing there".
+   - In the table under `## Differences from the design`, and nowhere else outside the section: one row for each `[approved]` line of
+     `reapproval.md` that the table does not hold (accepted after finalize wrote it): `asked`, the change, what was settled before, the commit
+     after `done`, `user decision <date>`. A row whose decision was replaced since is corrected.
+   - A line that gives as a reason what an unmerged PR no longer does (2.2, item 1): only that reason is corrected, to what the
+     report said.
 
    Check the copy: each of the four markers (`<!-- forge:finalize:start -->`,
    `<!-- forge:finalize:end -->`, `<!-- forge:verify:start -->`, `<!-- forge:verify:end -->`) is in it as
-   often as in the original, `diff` of the two files shows changes only inside the section (and that one line), and it is under
+   often as in the original, `diff` of the two files shows changes only inside the section (and those three exceptions), and it is under
    60,000 bytes (`wc -c`). Then, and read it back (look for the markers and your lines; do not compare the whole: GitHub's proxy in a
    cloud session adds a line of its own at the end):
 

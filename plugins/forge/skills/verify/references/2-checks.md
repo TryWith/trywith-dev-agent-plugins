@@ -31,6 +31,10 @@ What each gives:
 | Design, section 10 | the Decisions whose `Trace rows` cell is `not in trace` |
 | Design, section 11 | which trace rows are `out of scope: ...` (not checked here; already on the gate list) and the `Withdrawn in the trace:` line |
 
+An `[approved <date>]` line of `<run>/reapproval.md` is a change a person accepted: check against what stands after its `=>`, here and
+in Step 3, and not against what the trace, the design or a case said before. Name the line in the entry. Where
+`answers.md` or a `user decision` row has a newer date on the same point, that one counts.
+
 A missing source is reported as not done, never guessed:
 
 | Missing | What cannot be done | What you write |

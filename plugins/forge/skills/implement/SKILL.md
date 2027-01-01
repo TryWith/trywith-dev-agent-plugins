@@ -59,6 +59,7 @@ later skills, and this one after a summarised conversation, read those files, no
   trace says), something that looks wrong, or a leftover is never dismissed as out of scope, already that way
   before, harmless, or shared code: write it to `<run>/gate.md` (alone, ask the user on the spot). A find outside
   this Issue is a `[follow-up]` line with a draft title; the Issue is created only after approval, by someone else.
+- **Never change what a person settled without asking again**, in the chain too: `references/2-implementer-prompt.md`, 2.5.
 - **Do not call something a defect on a hunch.** Say "difference" until you have checked that the Issue, the
   trace or the design does not ask for it. How the code behaves is a fact only when you read the exact lines or
   ran it; state a cause only after you reproduced the behaviour.
@@ -111,15 +112,15 @@ One directory per Issue:
 - `<key>` is `issue-<n>` (`pr-<n>` when there is no Issue, then the branch name with `/` turned into `-`), the
   same in every forge skill.
 
-`/forge:trace` creates it, with `.forge/.gitignore` (one line, `*`). This skill only reads `active`, `trace.md`
-and `answers.md`, writes `stage` when `active` exists (Step 0), adds to `gate.md` (below), and writes:
+`/forge:trace` creates it, with `.forge/.gitignore`. This skill reads `active`, `trace.md`,
+`answers.md` and `reapproval.md` (written as 2.5 says), writes `stage` when `active` exists (Step 0), adds to `gate.md` (below), and writes:
 
 | File | What it holds |
 |---|---|
 | `progress.md` | where each task stands (layout below); this skill resumes from it |
 | `rulings.md` | what was decided on the way (layout below) |
-| `testcases.md` | the test cases added while building (layout below); verify and develop read it |
-| `ledger.md` | what was done to data and containers (layout below); verify and develop add rows in the same columns |
+| `testcases.md` | the test cases added while building (layout below) |
+| `ledger.md` | what was done to data and containers (layout below); verify and develop add rows |
 | `tasks/` | scratch: briefs, records, reports, diffs, findings, the final review's files. `/forge:retro` reads these, so keep the names and literals as written: `task-<n>-findings-<k>.md` and `final-findings.md` (one heading to a finding), `task-<n>-sendbacks.md` (the lines `send-back: <what was missing>` and `re-send: <why>`), `lessons.md` (the lines `- Task <n>: ...`) and `minor.md` (the heading `Task <n>`, then `[minor]` lines) |
 | `environment.md` | how to run the checks here and what is running (`references/1-setup.md`, 1.5) |
 
@@ -132,9 +133,9 @@ Whether `<run>/active` exists tells you which one you are in.
 
 | | Alone (`active` is absent) | In the chain (`active` exists) |
 |---|---|---|
-| Questions | ask the user on the spot | never ask: decide provisionally, write the ruling and the `gate.md` line, go on |
-| `stage`, `active` | `stage` not written; `active` not created | write `implement` to `stage` at the start; `active` left alone |
-| Ends with | a report in the conversation; nothing further is started | control goes back to `/forge:develop`, which reads `progress.md`, `rulings.md`, `ledger.md` and `gate.md` |
+| Questions | ask the user on the spot | never ask (except 2.5): decide provisionally, write the ruling and the `gate.md` line, go on |
+| `stage`, `active` | neither is written | write `implement` to `stage` at the start; `active` left alone |
+| Ends with | a report in the conversation; nothing further is started | control goes back to `/forge:develop` |
 
 Alone, if you cannot ask (no question tool, or a non-interactive run), behave as in the chain for the questions
 and say so in the report.

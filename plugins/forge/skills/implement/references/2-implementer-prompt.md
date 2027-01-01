@@ -78,7 +78,9 @@ values`). No row cites Figma: `none: no row of this task cites Figma`.
 - **Lessons from earlier tasks**: every line of `lessons.md` that could apply here (the same kind of file, layer or
   mistake), with the task it came from; `none yet` if there is none.
 - **Corrections to the task text**: where the check below found the plan's text wrong, what the repository or the
-  design says instead, and that the task follows that. `none` otherwise.
+  design says instead, and that the task follows that. Then every `[approved]` and `[kept]` line of `<run>/reapproval.md` that
+  touches the task, also when the task runs again: what is settled now, and that it wins over the asks file and over a diff of it.
+  `none` otherwise.
 - **Files you may touch**: the `Files:` lines, each path with `Create`, `Modify` or `Delete`. A file not on the list is
   not touched. If the task cannot be done without one, the implementer makes the smallest change and names the file and
   the reason in its report, and you write the ruling (2.3).
@@ -370,3 +372,12 @@ Check the result as 2.3 does: `HEAD` is the reported SHA, the tree is clean, the
 (for a new commit, exactly those in the fix's paths file, and removed by it those in its delete-paths file, each in some
 task's `Files:` or under a ruling), and one check run by you agrees. Update `progress.md` (`fixing <k>`, and the new short SHA
 in Commit).
+
+## 2.5 A change to what a person settled
+
+Settled: what the Issue states as decided, a `user decision`, a line of `<run>/answers.md`, an answered line of
+`<run>/reapproval.md` (an `[approved]` one takes the place of what the documents say; the newest decision counts). Look for it whenever you are about to write a
+ruling or correct a task, when a report comes back (`Decisions I made`, `Concerns`, a row that was not met), and when a reviewer's finding or a fix would
+do otherwise or leave it out. Then, before the next task, stop, ask and record the
+answer as `../develop/references/4-reapproval.md` (from this skill's directory) says, alone too. The ruling is written after the answer, its Reason starting `user decision <date>`, with no `[decide]` line.
+A subagent never asks the person: it reports, you ask.

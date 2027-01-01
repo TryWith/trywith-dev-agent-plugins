@@ -20,11 +20,12 @@ line, with `skipped` in place of the detail. The time comes from `date -u +%Y-%m
 - <time> back <step> <IDs>              a fix request sent the run back to <step>
 - <time> return <n>                     the n-th way back from watch to verify in this pass (1.7)
 - <time> gate <sha>                     the gate report for <sha> was given
-- <time> approved <sha> merge=<none|squash|merge|rebase> issues=<follow-up numbers|none> restore=<ledger rows|none> skip=<write-back targets|none> ready=<yes|no>
+- <time> approved <sha> merge=<none|squash|merge|rebase> issues=<follow-up numbers|none> restore=<ledger rows|none> skip=<target numbers|none> ready=<yes|no>
 - <time> status <state>                 forge/verify after the gate: success, unchanged or skipped
 - <time> ready <done|skipped>
 - <time> ci <passed|none|not-run|known|failed|waiting|skipped>   the CI after the approval (2.5, 2.11)
-- <time> wrote <k>                      write-back target <k> done (its list is develop/writeback-<k>.md)
+- <time> wrote <k>                      write-back target <k> (its number in the plan, never used twice) done (its list is develop/writeback-<k>.md)
+- <time> wrote <k> skipped             the person left target <k> out when asked again (2.6)
 - <time> body-links
 - <time> issue <k>=#<number>
 - <time> restored <ledger rows>
@@ -54,7 +55,7 @@ are done, although their records are gone.
 
 ## 3.3 Read where the run is
 
-With the Read tool, from `<run>`: `active`, `stage`, `progress.md`, `gate.md`, `answers.md`,
+With the Read tool, from `<run>`: `active`, `stage`, `progress.md`, `gate.md`, `answers.md`, `reapproval.md`,
 `approval`, `evidence/latest`, `develop/log.md`. Any may be missing. Then:
 
 1. **The branch.** `git branch --show-current` must equal `branch` in `active`. If it does not, and
@@ -70,6 +71,10 @@ With the Read tool, from `<run>`: `active`, `stage`, `progress.md`, `gate.md`, `
 
 ## 3.4 Where to continue
 
+**First, a `[waiting]` line in `<run>/reapproval.md`:** the run stopped to ask. The person's last message answers it: record it
+(4.3 of `4-reapproval.md`). Otherwise ask it again (4.2) and end the turn. **Then each `[approved]` or `[kept]` line with no `; done`:** its answer may be carried
+out only in part. The step below that is not done finishes it; when none is left before the gate, 2.1 of `2-gate.md` does.
+
 Choose by `stage`, then check it against the files. When `stage` is missing, empty or not one of the
 words, ignore it and start from the table's first step that is not done.
 
@@ -78,7 +83,7 @@ words, ignore it and start from the table's first step that is not done.
 | `trace`, `debug`, `design`, `plan`, `implement` | Walk the table of 1.5 from the first step (its row for the default branch: 1.8); skip a step that is done (3.1). Call the first one that is not done: the skill finds its own place and finishes it. Then carry on down the chain. |
 | `finalize` | Decide from what is on disk, in this order. A stop of finalize in `gate.md` (the `grep` of 1.6, step 2), or `localHead` different from `prHeadSha`, or `pr` in `active` still `null`, or `<run>/finalize/deferred.md` not empty (findings still to post on the PR), or `<run>/local-docs.md` naming a path that is still in the last commit (`git ls-tree -r --name-only HEAD -- '<design path>' '<plan path>'` prints it: it was to leave git): finalize did not finish. Call `/forge:finalize <n>` again (it is resumable, and replaces its own stop line), then 1.6. Otherwise 1.6, step 4. |
 | `verify`, `watch` | Read only the log lines after the last `start` or `back` line. Head check. Verified, `<run>/pictures-allowed` exists and `gate.md` still has the `verify: pictures` line: the person asked at the gate for the pictures (2.4); run `/forge:verify --publish <pr>`, write `stage` `gate`, and go on as the row `gate` says. Verified, and those lines do not hold a `done finalize` with a `done verify` after it: do what the row `finalize` says (finalize writes `stage` `verify` through its own call, so it may not have finished). Verified, and they hold a `done watch` after the last of their `done verify`, `return` and `gate` lines: go to the gate. Verified and no such line: call `/forge:watch <pr>` (it keeps its state in `<run>/watch/`) and go on with 1.7. Stale or none: 1.7 (verify, then watch). Unknown: stop. |
-| `gate` | When `<run>/local-docs.md` names a path that is still in the last commit (the `git ls-tree` command of the `finalize` row prints it), the person asked at the gate to take it out: log `back finalize`, write `stage` `finalize`, and go on there. Otherwise: head check. Not verified: 1.7. Verified: when the person's last message answers a question or the last message of this gate, read it as 2.3 says and record it first. Then, when `<run>/develop/gate-questions.md` names this commit, say in one line where you are and go on with its first question that has no answer; all answered: 2.4 when an answer asks for a change that is not marked as handled, else the last message of 2.2. Otherwise give the gate report again (2.1, 2.2): only what changed since the last one (the last `gate` line of the log names its commit) if the person has it in front of them in this conversation, the whole report in a new session. |
+| `gate` | When `<run>/local-docs.md` names a path that is still in the last commit (the `git ls-tree` command of the `finalize` row prints it), the person asked at the gate to take it out: log `back finalize`, write `stage` `finalize`, and go on there. Otherwise: head check. Not verified: 1.7. Verified: when the person's last message answers a question or the last message of this gate, read it as 2.3 says and record it first. Then, when `<run>/develop/gate-questions.md` names this commit, say in one line where you are, in a new session read the unmerged PRs again (2.2, item 1; a decision whose reason fell is a new question), and go on with its first question that has no answer; all answered: 2.4 when an answer asks for a change that is not marked as handled, else the last message of 2.2. Otherwise give the gate report again (2.1, 2.2): only what changed since the last one (the last `gate` line of the log names its commit) if the person has it in front of them in this conversation, the whole report in a new session. |
 | `approved` | `approval` must exist; if it does not, the stage is wrong: go back to `gate`. Compare `sha` in `approval` with the PR head. Different: the approval no longer covers the head. Move `approval` aside as `approval.<YYYYMMDD-HHMMSS>` (never delete it), run 1.7, and report a new gate (2.1, 2.2); the log lines of write-backs, restores and Issues stay true and are not redone, and the new report says so. The same: carry on at 3.5. |
 | `retro` | `approval` must exist (if it does not, the stage is wrong: go back to `gate`). Do not merge here: the merge comes before this stage, and the log says whether it happened. Call `/forge:retro <pr>` again (it keeps the earlier `retro.md` aside), log `retro`, then close (2.10). |
 

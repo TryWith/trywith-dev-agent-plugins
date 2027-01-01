@@ -80,12 +80,13 @@ jq -r '.status, .unverified' '<run>/evidence/<sha>/result.json'
 Also: the `[unverified]` lines of `gate.md` by skill, and `unverifiedAccepted` and `failuresAccepted` of
 `approval`.
 
-**C4. Provisional decisions that the gate overturned** (R1, R2, R3, R5, R9; H2 when those are
-gone). Four numbers:
+**C4. Provisional decisions that the gate overturned** (R1, R2, R3, R5, R9, R15; H2 when those are
+gone). Four numbers, and beside them, not added to any: how many changes to a settled decision were asked about on the spot, accepted and refused (R15):
 1. made: the `P-` rows of the trace whose `Order rule applied` does not start with `user
    decision`; the `D-` rows of the design's section 10 whose `Basis` starts with neither `user
    decision` nor `withdrawn`; the `PL-` rows of the plan whose `Basis` does not start with `user
-   decision`; every `R-` row of `rulings.md`. By kind, and in all;
+   decision`; every `R-` row of `rulings.md` whose `Reason`
+   does not start with `user decision`. By kind, and in all;
 2. answered at the gate: the lines of `answers.md` whose ID is `P-`, `D-` or `PL-` (a `T-` line is
    about a trace row, not a decision);
 3. overturned: of those, the ones whose answer names another value than the row's earlier

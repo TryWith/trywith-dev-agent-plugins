@@ -66,6 +66,10 @@ local commits first.
   becomes a `[follow-up]` line with a draft title (someone else creates the Issue, after approval). Say
   "difference" until you have checked that the Issue, the design or Figma does not ask for it. State a
   cause only after you reproduced the failure.
+- **Never change what a person settled without asking again**, in the chain too. Settled: what the Issue states as
+  decided, a `user decision`, a line of `<run>/answers.md`, an answered line of `<run>/reapproval.md` (an `[approved]`
+  one takes the place of what the documents say; the newest decision counts). Before you do otherwise or leave it out, stop, ask and
+  record the answer as `../develop/references/4-reapproval.md` (from this skill's directory) says, alone too.
 - **Before you claim anything, and before you finish (G8).**
   - Report a check as done only when it ran, at the commit you are talking about.
   - Take every time from the `date` command. Where the repository or the plan gives a command, run it
@@ -133,7 +137,7 @@ You are in the chain when a `<run>/active` exists that is not for another PR (St
 
 | | Alone (`active` is absent) | In the chain (`active` exists) |
 |---|---|---|
-| Questions | ask the user on the spot | never ask: write the `gate.md` line, go on |
+| Questions | ask the user on the spot | never ask (but for a change to what a person settled): write the `gate.md` line, go on |
 | `stage` | not written | write `finalize` at the start |
 | `active` | not created | set `pr` once the PR exists |
 | Ends with | a report in the conversation | control goes back to `/forge:develop`, which reads `gate.md` and the result of verify |

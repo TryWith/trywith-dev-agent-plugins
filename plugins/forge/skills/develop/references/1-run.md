@@ -1,6 +1,6 @@
 # Steps 0 to 7: start the run, and call the skills in order
 
-Nothing here asks the person anything once the run has started. `<n>` is the Issue number, `<pr>` the PR
+Nothing here asks the person anything once the run has started, except `4-reapproval.md`. `<n>` is the Issue number, `<pr>` the PR
 number, `<run>` the run directory (`SKILL.md`, "The run directory"). Shell variables do not survive from one
 command to the next: write the literal paths and numbers, or repeat the assignments, in every command. If the
 path of `<run>` holds a `'`, a `$`, a backtick or a `\`, use the file tools for those files and skip the
@@ -153,7 +153,8 @@ The argument is optional: an Issue number (digits only), an Issue address
    if [ -f '<run>/develop/gate-questions.md' ]; then mv '<run>/develop/gate-questions.md' '<run>/develop/gate-questions.<YYYYMMDD-HHMMSS from date>.md'; fi
    ```
 
-3. **The lines of the earlier pass.** Drop the `gate.md` lines whose last ` -- ` part starts `develop:` or
+3. **The lines of the earlier pass.** Take each `[waiting]` line out of `<run>/reapproval.md` (the step that meets the change again asks again);
+   its other lines stay. Drop the `gate.md` lines whose last ` -- ` part starts `develop:` or
    `retro:` (nothing else would remove them), and keep every other line:
 
    ```bash
@@ -176,8 +177,8 @@ The argument is optional: an Issue number (digits only), an Issue address
    printf '%s start\n' "- $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> '<run>/develop/log.md'
    ```
 
-6. Say, in two lines, that the run started: the key, the branch, and that it will not stop until the
-   gate.
+6. Say, in two lines, that the run started: the key, the branch, and that it asks nothing until the
+   gate, unless something a person settled would change.
 
 ## 1.5 The steps, and what makes each one done (Steps 1 to 4)
 
@@ -354,8 +355,10 @@ the default branch (`<default>`, 1.3) moved under them, before anything is built
    holds rules (`CLAUDE.md`, a design or coding guide). For each `P-` row of the trace (its Reason), each `D-` row of the
    design and each `PL-` row of the plan (its Basis), and each `code today:` note, ask: is what it rests on still true? Is
    there now a part or a written rule for what it settled? A reason such as "that screen does not exist yet" or "another
-   Issue does it" is the first to fall.
-5. **Not taken in:** each decision that fell is a `[decide]` line (`-- develop: base`) naming its ID. Log `base skipped` and
+   Issue does it" is the first to fall. One that a person settled does not fall by itself: when the commits were
+   taken in, ask first (`4-reapproval.md`); when they were not, ask nothing here: the gate asks (2.2, item 1), because it can take them in. Refused: it did not fall. Accepted: it fell, and its line in sub-step 6 also ends `; decided <YYYY-MM-DD>: <decision>`.
+5. **Not taken in:** each decision that fell is a `[decide]` line (`-- develop: base`) naming its ID, and so is each one that a
+   person settled and the new commits contradict ("to be asked at the gate"). Log `base skipped` and
    go on to implement.
 6. **Taken in:** write `<run>/base-changes.md` with the file tools. The first line always stands there, because the new
    commits can bring tests; then one line for each ID that fell:

@@ -47,7 +47,7 @@ link), not a difference.
 ## 3.3 What to do for each difference
 
 **In the chain** (`<run>/active` exists): apply the order rule, record the decision (3.4), append a `[decide]`
-line (3.5), and go on. Do not ask.
+line (3.5), and go on. Do not ask, unless what the Issue states as decided would not be done as it says (`SKILL.md`, Rules).
 
 **Alone**: ask the user on the spot. Give each option by what it does: "Use 30 characters (the Figma frame)"
 and "Use 20 characters (the Issue's decision, which ranks first)", not "A" and "B". Put the option the order

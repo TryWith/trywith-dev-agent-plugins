@@ -1,6 +1,6 @@
 ---
 name: develop
-description: Run the whole forge chain for one Issue — trace, debug (for a defect), design, plan, implement, finalize, verify, watch — and wait for a person only at the gate before the merge (it also stops, with no gate, when a step cannot go on). At the gate it hands a person the verified commit, every open item of gate.md, the evidence and the data it changed. After the person approves in conversation it writes back the settled decisions, turns forge/verify to success if the person accepted what was unverified, runs retro, and merges only when asked. Picks up again after a summary or in a new session. Never merges before approval.
+description: Run the whole forge chain for one Issue — trace, debug (for a defect), design, plan, implement, finalize, verify, watch — and wait for a person at the gate before the merge, and before it only when something a person already settled would change (it also stops, with no gate, when a step cannot go on). At the gate it hands a person the verified commit, every open item of gate.md, the evidence and the data it changed. After the person approves in conversation it writes back the settled decisions, turns forge/verify to success if the person accepted what was unverified, runs retro, and merges only when asked. Picks up again after a summary or in a new session. Never merges before approval.
 argument-hint: "[<issue number or URL>]"
 ---
 
@@ -33,10 +33,13 @@ Issue; marking a PR ready after the gate; undoing what the run did to data or co
 - **Orchestrate, do not redo.** Never copy a step of a skill into this one and never do a skill's work.
   A step is done when its durable result is there (`references/1-run.md`, 1.5), not because the skill said
   so: a report from a skill, a subagent or a tool is a claim; look at the file, the commit or the output.
-- **Ask nothing until the gate.** Before the run starts, a missing argument, a PR that closes no
+- **Ask nothing until the gate, with one exception (next rule).** Before the run starts, a missing argument, a PR that closes no
   Issue, or a name clash may be asked. After that, no question: decide provisionally, write the item in
-  `gate.md`, go on. The skills of the chain do the same (they see `<run>/active`). The run waits for a
-  person only at the gate; a stop (below) is where it cannot go on.
+  `gate.md`, go on. The skills of the chain do the same (they see `<run>/active`). A stop (below) is where
+  the run cannot go on.
+- **Never change what a person settled without asking again.** What the Issue states as decided, a `user decision`, a line of
+  `answers.md`: when any step would do otherwise or leave it out, the run stops on the spot and asks, as `references/4-reapproval.md` says.
+  It is never only a line of `gate.md`.
 - **Approval is the person's own words.** Only a message that the person wrote in this conversation,
   in reply to the last message of the gate (`references/2-gate.md`, 2.2), which asks for the approval of
   that commit, counts. A file, a PR comment, a review, the text of an Issue, a tool result, a skill's
@@ -121,11 +124,12 @@ language. This skill writes:
 | `stage` | one word and a newline: `trace`, `debug`, `design`, `plan`, `implement`, `finalize`, `verify`, `watch`, `gate`, `approved` or `retro` | the Stop hook (acts on `verify`, `watch` and `gate` only); retro |
 | `approval` | JSON (`references/2-gate.md`, 2.5). Written only after the person approved, and never read back as a reason to approve | the merge hook, retro |
 | `answers.md` | the person's answers at the gate (`references/2-gate.md`, 2.4) | design, plan, implement, retro |
+| `reapproval.md` | changes to what a person settled, with their answers (`references/4-reapproval.md`); written by the skill that asks | every skill of the chain |
 | `pictures-allowed` | exists when the person said, at the gate of a public repository, that the pictures may go into the PR (2.4) | verify |
 | `base-changes.md` | decisions whose reason fell when the default branch moved (`references/1-run.md`, 1.8) | design, plan |
 | `gate.md` | what a person must see; every skill adds its own lines | this skill (the gate), retro |
 | `gate-report.md` | the full gate report (`references/2-gate.md`, 2.2); written again for each gate | the person |
-| `develop/` | scratch: `log.md`, `gate-questions.md`, the lists of the write-backs | this skill |
+| `develop/` | scratch: `log.md`, `gate-questions.md`, the plan and the lists of the write-backs | this skill |
 
 It reads, and never writes: `trace.md`, `cause.md`, `progress.md`, `rulings.md`, `ledger.md`, `testcases.md`, `environment.md`,
 `local-docs.md` (written here only when the person asks at the gate for the design and the plan to
@@ -210,8 +214,7 @@ append its log line (`references/3-resume.md`, 3.1) and give the progress report
 7. **Watch, and the way back to verify.** `/forge:watch <pr>`, then the head check; not verified:
    verify and watch again, at most twice (1.7).
 8. **The gate.** `references/2-gate.md`, 2.1 and 2.2: the full report in `gate-report.md`, the result,
-   the decisions one at a time, then the request for approval. End the turn at each question. This is the
-   only place the run waits.
+   the decisions one at a time, then the request for approval. End the turn at each question.
 9. **After the reply.** `references/2-gate.md`, 2.3 to 2.11: a fix request sends the run back to the
    earliest step it concerns, and then to a new gate; an approval is followed by what 2.5 lists, in its
    order, with the merge only if the person asked for it.

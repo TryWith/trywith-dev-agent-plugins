@@ -52,6 +52,7 @@ Read first, in full:
   <run>/tasks/task-<n>-record.md
   <run>/tasks/task-<n>-review-<k>.diff
   <run>/tasks/task-<n>-findings-<k-1>.md   (round 2 and later)
+  <run>/reapproval.md (if present: an `[approved]` line replaces what a trace row, a decision or the design says),
   <run>/rulings.md, <run>/environment.md and <run>/testcases.md (if present: the cases added while building)
 and the parts of the design that the brief names. Places to look hardest: <list>.
 

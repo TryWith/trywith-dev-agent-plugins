@@ -114,7 +114,7 @@ answer changes the others comes first. The reason for the option you recommend n
 Record the answer as Chosen, with the user's words and the date (from `date`) as the Basis. If you cannot ask, decide as
 in the chain and say so in the report.
 
-**In the chain.** Never ask. Choose by this order, and stop at the first rule that gives an answer:
+**In the chain.** Never ask (except about a change to what a person settled: `SKILL.md`, Rules). Choose by this order, and stop at the first rule that gives an answer:
 
 1. Where the sources speak, the order rule of the trace stands: an Issue decision, then Figma, then documents, then the
    current code. A `P-` row has already applied it, and a `D-` decision never overrides a `P-` value.
