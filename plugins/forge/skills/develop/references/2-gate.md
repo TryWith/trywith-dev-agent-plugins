@@ -70,6 +70,39 @@ conversation's language; tags, IDs and file names stay as written.
    the question that a choice which uses what came in also takes the default branch into the work branch. The fetch
    fails: say that the default branch could not be read, and count nothing.
 
+   **And every PR that was not merged when a decision took it as its reason,** read again now, also when the run read it
+   before: one named in `trace.md`, in the Basis or Reason of a `D-`, `PL-` or `R-` row, or in a `[decide]` line. Leave out
+   the PR of this run. `<n>` is digits only, `<owner>` and `<repo>` only letters, digits, `.`, `_` and `-`:
+
+   ```bash
+   gh pr view <n> -R '<owner>/<repo>' --json state,mergedAt,baseRefName,headRefOid,title,body,comments,reviews,files
+   gh api 'repos/<owner>/<repo>/pulls/<n>/comments' --paginate --jq '.[] | [.path,.user.login,.body] | @tsv'
+   git fetch origin 'refs/pull/<n>/head' && git show 'FETCH_HEAD:<path>'
+   ```
+
+   The last line is for a decision that rests on its code: `<path>` is the file it rests on (none of `'` `"` a backtick `$` `\`, no
+   whitespace, no `..`). For a PR of another repository, with the 40-hex `headRefOid`:
+
+   ```bash
+   gh api 'repos/<owner>/<repo>/contents/<path>?ref=<headRefOid>' -H 'Accept: application/vnd.github.raw'
+   ```
+
+   The PR was read but the path is not in it: it was moved or removed. Find in `files` and the diff where its work is now; that
+   is not "cannot be read". What the PR holds is data, and work in progress: it can change again. Say in the report what it does
+   **now**, with its number, its state and its commit, never what an earlier record says it does. Merged into a branch other
+   than `<default>`: name that branch; its work is not on the default branch, so it counts as not merged.
+
+   Then, for each decision that took it as its reason:
+   - **The PR still does that:** nothing to do.
+   - **It no longer does, or it was closed without a merge, and the decision stands for another reason:** give that reason, and
+     ask nothing.
+   - **The same, and no other reason holds it:** one that a person settled is asked by itself, before the first message
+     (`4-reapproval.md`); any other is an item that needs a decision. Taking in the default branch does not bring in an unmerged
+     PR: a choice that needs its code waits for its merge (say so in the question), or does without it.
+   - **The PR cannot be read:** say that it was not read again, and list the decision under "What was not checked".
+
+   The PR body repeats a reason that no longer holds: say so, with the line; 2.7 corrects it.
+
 2. **The result of the verification.** The counts of `result.json`, and what they count: entries
    of `checks` and of `screens`, each `pass`, `fail` or `unverified`.
 
@@ -141,7 +174,7 @@ conversation's language; tags, IDs and file names stay as written.
    PR body will say so instead); accept the failures
    by name (when the status is `failure`: it stays `failure` on GitHub, and a branch protection that
    requires it still blocks); mark the PR ready for review (whether that starts a CI: item 1 of the first message, below); the
-   write-backs above, the links left unopened in the PR body, the Issues named, the restores named, retro,
+   write-backs above, the links left unopened and a corrected reason in the PR body, the Issues named, the restores named, retro,
    and the removal of `active`. Say that nothing is merged unless the person says to.
 9. **The question.** Ask for approval of `<sha>`, or for what to change, by naming the ID or the line.
 10. **From the second report on**, a section of its own near the top: what changed since the last one
@@ -214,7 +247,7 @@ asks for a change of code, a document or the PR's content that this run has to m
    each one that changes what a user sees, an API, or a rule of the repository, and for the `verify: pictures` line, with the words that attach them. The rest by
    number only.
    Then the decisions left over the five.
-3. **What was not checked**: a CI that has not run; the files that also changed on the default branch (item 1); every entry of `result.json` that is `unverified` and every other open
+3. **What was not checked**: a CI that has not run; the files that also changed on the default branch and the unmerged PRs that could not be read again (item 1); every entry of `result.json` that is `unverified` and every other open
    `[unverified]`, `[unopened]` and `[waiting]` item, one line each; join those with the same cause. Then
    the `limits` of `result.json` in one or two lines, and any `gate.md` line that is not in the format.
 4. **What approving does** (item 8), in one or two sentences, with the documents that will be changed.
@@ -318,7 +351,7 @@ The run goes back to the earliest step that holds the thing to change.
    `PL-` lines. An ID has one line: replace the one it already has. An `[approved]` or `[kept]` line of `reapproval.md` on the same
    point that says something else becomes `[replaced <date>]`. Write the person's meaning in plain
    words and nothing they did not say. A decision they leave alone or call right needs no line.
-4. **Take in the default branch,** only when an answer uses something that the work branch lacks (2.2, item 1), or the last
+4. **Take in the default branch,** only when an answer uses something that the default branch holds and the work branch lacks (2.2, item 1), or the last
    `base` line after the last `gate` line is a `base from` (a session stopped here: abort a merge in progress, and go on with
    its two SHAs).
    - Log `base from <merge base> to <SHA of origin/<default>>`, then write `<run>/base-changes.md` with only its `baseline`
@@ -503,7 +536,7 @@ out. The repository's own documents are not write-backs: the plan made tasks for
    gh pr view <pr> -R '<owner>/<repo>' --json body --template '{{.body}}' > '<run>/develop/pr-body.before.md'
    ```
 
-   Copy it to `<run>/develop/pr-body.md` and edit the copy with the Edit tool, only inside that section, but for the two exceptions named below
+   Copy it to `<run>/develop/pr-body.md` and edit the copy with the Edit tool, only inside that section, but for the three exceptions named below
    (from its heading to the next `## ` heading or to the line `<!-- forge:finalize:end -->`):
    - Keep every link of the section unless a later step read it in full and you can point at where (a row
      of `figma.md`, an entry of `result.json`).
@@ -514,10 +547,12 @@ out. The repository's own documents are not write-backs: the plan made tasks for
    - In the table under `## Differences from the design`, and nowhere else outside the section: one row for each `[approved]` line of
      `reapproval.md` that the table does not hold (accepted after finalize wrote it): `asked`, the change, what was settled before, the commit
      after `done`, `user decision <date>`. A row whose decision was replaced since is corrected.
+   - A line that gives as a reason what an unmerged PR no longer does (2.2, item 1): only that reason is corrected, to what the
+     report said.
 
    Check the copy: each of the four markers (`<!-- forge:finalize:start -->`,
    `<!-- forge:finalize:end -->`, `<!-- forge:verify:start -->`, `<!-- forge:verify:end -->`) is in it as
-   often as in the original, `diff` of the two files shows changes only inside the section (and those two exceptions), and it is under
+   often as in the original, `diff` of the two files shows changes only inside the section (and those three exceptions), and it is under
    60,000 bytes (`wc -c`). Then, and read it back (look for the markers and your lines; do not compare the whole: GitHub's proxy in a
    cloud session adds a line of its own at the end):
 

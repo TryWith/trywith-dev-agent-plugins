@@ -40,6 +40,8 @@ Already covered, and unchanged: a commit after the approval (2.5 of `2-gate.md`,
 - **Verify** checks against the approved change; the PR body lists it as a user decision (finalize, or develop after the gate). Implementers,
   reviewers and the write-backs use it too.
 - **The gate** looks once for a change that slipped through, and asks about it first, outside the limit of five.
+- **An unmerged PR that a decision rests on** is read again right before the report (added 2027-01-01). In the trial run the
+  report quoted a PR that had changed its approach in the meantime; only the default branch was looked at again.
 - **Documents**: the gate saves the present and the new text of each place in `develop/writeback-plan.md`. Right before the write
   the place is compared with it. Different: that document is not written, the others are, and the person is asked.
 

@@ -88,6 +88,7 @@ If the session ends in the middle, run `/forge:develop` again to continue from t
 
 - The SHA of the commit it tested, which is the latest commit of the PR, and the state of `forge/verify` on it.
 - How many commits the PR is behind the default branch, and the files changed on both sides.
+- What the unmerged PRs that a decision relies on contain now. forge reads them again just before the report.
 - How many items passed, failed or could not be checked, and the screenshots compared with Figma.
 - Every item in `gate.md`, grouped by tag. Repeated items, and items that a later step resolved, are listed separately: `[decide]` (a provisional decision made for you), `[unopened]` (a link that could not be opened), `[unverified]` (something that could not be checked), `[blocked]` (an action that was denied), `[follow-up]` (something outside the scope of this Issue, with a suggested Issue title) and `[waiting]` (something only a person can do).
 - The data and containers it created, changed or deleted, with their previous values.
